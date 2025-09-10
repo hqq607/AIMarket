@@ -84,7 +84,7 @@ export default function LogoStartPage() {
         {/* Step 0 - 欢迎页 */}
         {step === 0 && (
           <div className="text-center py-32">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">👋 哈喽，</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-4">👋 嗨，</h1>
             <p className="text-lg md:text-2xl font-semibold mb-8">让我们 3 步打造您的个性 文案！</p>
             <Button
               size="lg"
