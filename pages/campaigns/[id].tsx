@@ -122,7 +122,7 @@ export default function CampaignDetailPage() {
         <meta property="og:image" content={campaign.cover_url || "/default-cover.png"} />
         <meta
           property="og:url"
-          content={`https://xiysh.com/campaigns/${campaign.id}`}
+          content={`https://marketing.xiysh.com/campaigns/${campaign.id}`}
         />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />

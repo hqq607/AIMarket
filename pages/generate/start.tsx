@@ -85,7 +85,7 @@ export default function LogoStartPage() {
         {step === 0 && (
           <div className="text-center py-32">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">👋 哈喽，</h1>
-            <p className="text-lg md:text-2xl font-semibold mb-8">让我们 3 步打造您的个性 LOGO！</p>
+            <p className="text-lg md:text-2xl font-semibold mb-8">让我们 3 步打造您的个性 文案！</p>
             <Button
               size="lg"
               className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 text-lg rounded-full"
@@ -184,7 +184,7 @@ export default function LogoStartPage() {
         {step === 3 && (
         <div>
             <h2 className="text-2xl font-bold mb-4">请选择您喜欢的风格</h2>
-            <p className="text-sm text-gray-500 mb-6">AI 将根据您的风格偏好生成匹配的 LOGO 风格</p>
+            <p className="text-sm text-gray-500 mb-6">AI 将根据您的风格偏好生成匹配的 文案 风格</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-10">
             {styles.map((item) => (
