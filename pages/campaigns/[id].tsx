@@ -118,8 +118,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 
   try {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://marketing.xiysh.com";
+    // ✅ 区分本地和线上
+    const baseUrl = process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}` // 线上环境
+      : "http://localhost:3000";           // 本地环境
+
     const res = await fetch(`${baseUrl}/api/getCampaign?id=${id}`);
     const data = await res.json();
 
