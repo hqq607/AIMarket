@@ -1,64 +1,19 @@
 // /pages/campaigns/[id].tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/router";
 import AppointmentModal from "@/components/ui/AppointmentModal";
 import { toast } from "sonner";
 import Head from "next/head";
 
-export default function CampaignDetailPage() {
+export default function CampaignDetailPage({ campaign }: { campaign: any }) {
   const router = useRouter();
   const { id } = router.query;
 
-  const [campaign, setCampaign] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
-  // Step 1: 获取活动数据
-  useEffect(() => {
-    if (!id) return;
-
-    const fetchCampaign = async () => {
-      try {
-        const res = await fetch(`/api/getCampaign?id=${id}`);
-        const data = await res.json();
-
-        if (data.success) {
-          setCampaign(data);
-        } else {
-          toast.error("加载失败：" + data.error);
-        }
-      } catch (err) {
-        toast.error("网络错误，请稍后再试");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCampaign();
-  }, [id]);
-
-  // Step 2: 绑定预约按钮点击
-  useEffect(() => {
-    if (!loading && campaign?.html) {
-      const timer = setTimeout(() => {
-        const handler = (e: any) => {
-          const btn = document.getElementById("book-now-btn");
-          if (btn && btn.contains(e.target)) {
-            setShowModal(true);
-          }
-        };
-
-        document.addEventListener("click", handler);
-        return () => document.removeEventListener("click", handler);
-      }, 300);
-
-      return () => clearTimeout(timer);
-    }
-  }, [campaign, loading]);
-
-  // Step 3: 提交预约
+  // Step 1: 预约提交
   const handleConfirm = async (name: string, phone: string) => {
     if (!id || typeof id !== "string") {
       toast.error("❌ 活动 ID 无效，无法预约！");
@@ -90,15 +45,7 @@ export default function CampaignDetailPage() {
     }
   };
 
-  // Step 4: 加载中
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-xl text-gray-700">
-        ⏳ 正在加载活动页面...
-      </div>
-    );
-  }
-
+  // Step 2: 判空
   if (!campaign) {
     return (
       <div className="min-h-screen flex items-center justify-center text-xl text-red-600">
@@ -131,6 +78,15 @@ export default function CampaignDetailPage() {
       {/* 活动 HTML 页面 */}
       <div dangerouslySetInnerHTML={{ __html: campaign.html || "" }} />
 
+      {/* 预约按钮（你生成 HTML 时需要给按钮加上 id="book-now-btn"） */}
+      <button
+        id="book-now-btn"
+        className="fixed bottom-6 right-6 bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg"
+        onClick={() => setShowModal(true)}
+      >
+        立即预约
+      </button>
+
       {/* 预约弹窗 */}
       <AppointmentModal
         open={showModal}
@@ -139,4 +95,24 @@ export default function CampaignDetailPage() {
       />
     </>
   );
+}
+
+// ✅ 服务端渲染，确保微信爬虫能看到 meta 标签
+export async function getServerSideProps(context: any) {
+  const { id } = context.params;
+
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/getCampaign?id=${id}`
+    );
+    const data = await res.json();
+
+    if (!data.success) {
+      return { props: { campaign: null } };
+    }
+
+    return { props: { campaign: data } };
+  } catch (err) {
+    return { props: { campaign: null } };
+  }
 }
