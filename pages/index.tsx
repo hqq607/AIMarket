@@ -145,7 +145,7 @@ export default function Home() {
                 </div>
                 <ul className="py-2">
                   <li className="px-4 py-2 flex items-center justify-between hover:bg-gray-50 cursor-pointer">
-                    <span className="flex items-center gap-2"><Sparkles size={16}/> 我的 LOGO</span> <span className="text-gray-400 text-xs">2</span>
+                    <span className="flex items-center gap-2"><Sparkles size={16}/> 我的 文案</span> <span className="text-gray-400 text-xs">2</span>
                   </li>
                   <li className="px-4 py-2 flex items-center gap-2 hover:bg-gray-50 cursor-pointer"><Link2 size={16}/> 合作推广</li>
                   <li className="px-4 py-2 flex items-center gap-2 text-red-500 hover:bg-red-50 cursor-pointer" onClick={handleLogout}><LogOut size={16}/> 退出</li>
