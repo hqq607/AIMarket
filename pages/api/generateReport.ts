@@ -122,7 +122,7 @@ const prompt = `
         temperature: 0.4,
         max_tokens: 8192, // 避免内容截断
         top_p:0.95,
-        stop: ["</html>"],
+        
 
       }),
     });

@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import AppointmentModal from "@/components/ui/AppointmentModal";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { apiFetch } from "@/lib/fetcher";
 
 export default function PreviewPage() {
   const [html, setHtml] = useState<string | null>(null);
@@ -28,10 +29,10 @@ export default function PreviewPage() {
 
     const generate = async () => {
       try {
-        const res = await fetch("/api/generateReport", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: payload,
+        const res = await apiFetch("/api/generateReport", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
         });
 
         const data = await res.json();
