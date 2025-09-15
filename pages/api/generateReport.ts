@@ -114,7 +114,7 @@ const prompt = `
         Authorization: `Bearer ${process.env.DOUBAO_API_KEY}`, // 请在 .env.local 中设置
       },
       body: JSON.stringify({
-        model: "ep-20250905110232-ztjf2", // 或 glm-3-turbo
+        model: "ep-20250915100945-vkrq5", // 或 glm-3-turbo
         messages: [
           { role: "system", content: "你是一个会写 HTML 营销活动页的设计大师。" },
           { role: "user", content: prompt },
