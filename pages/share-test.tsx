@@ -1,5 +1,12 @@
 // pages/share-test.tsx
+import { useEffect } from "react";
 import Head from "next/head";
+
+declare global {
+  interface Window {
+    wx: any;
+  }
+}
 
 type ShareProps = {
   title: string;
@@ -8,7 +15,6 @@ type ShareProps = {
   url: string;
 };
 
-// 服务端渲染：让微信爬虫能直接看到完整 meta
 export async function getServerSideProps() {
   return {
     props: {
@@ -22,6 +28,46 @@ export async function getServerSideProps() {
 }
 
 export default function ShareTest({ title, desc, image, url }: ShareProps) {
+  useEffect(() => {
+    async function initWeChat() {
+      try {
+        const res = await fetch("https://api.xiysh.com/wechat-signature", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: window.location.href.split("#")[0] }),
+        });
+        const data = await res.json();
+
+        window.wx.config({
+          debug: false,
+          appId: data.appId,
+          timestamp: data.timestamp,
+          nonceStr: data.nonceStr,
+          signature: data.signature,
+          jsApiList: ["updateAppMessageShareData", "updateTimelineShareData"],
+        });
+
+        window.wx.ready(() => {
+          window.wx.updateAppMessageShareData({
+            title,
+            desc,
+            link: url,
+            imgUrl: image,
+          });
+          window.wx.updateTimelineShareData({
+            title,
+            link: url,
+            imgUrl: image,
+          });
+        });
+      } catch (err) {
+        console.error("JSSDK init failed", err);
+      }
+    }
+
+    initWeChat();
+  }, [title, desc, image, url]);
+
   return (
     <>
       <Head>
@@ -31,7 +77,6 @@ export default function ShareTest({ title, desc, image, url }: ShareProps) {
         <meta property="og:image" content={image} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <main style={{ padding: "40px", textAlign: "center" }}>
@@ -39,6 +84,9 @@ export default function ShareTest({ title, desc, image, url }: ShareProps) {
         <p>{desc}</p>
         <img src={image} alt="分享封面图" width="300" />
       </main>
+
+      {/* 引入微信 JSSDK */}
+      <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
     </>
   );
 }
